@@ -1,0 +1,1386 @@
+/* ==========================================================================
+   HueMail — Light, Dark & Material You Color Palettes for Gmail Web
+   Supports both Dark Mode (all palettes) and Light Mode (themed palettes).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Dark Mode Material You Color Palettes
+   -------------------------------------------------------------------------- */
+html[data-gmd-mode="dark"] {
+  --gmd-bg: #131314;
+  --gmd-surface: #1B1B1D;
+  --gmd-surface-1: #232427;
+  --gmd-surface-2: #2D2E32;
+  --gmd-surface-3: #383A3F;
+  --gmd-compose-bg: #1E4E9E;
+  --gmd-compose-fg: #FFFFFF;
+  --gmd-nav-active-bg: #333D54;
+  --gmd-nav-active-fg: #D3E3FD;
+  --gmd-accent: #A8C7FA;
+  --gmd-text: #E3E3E3;
+  --gmd-text-muted: #9AA0A6;
+  --gmd-border: #303134;
+  --gmd-row-selected: #26344D;
+  --gmd-scrollbar-thumb: #43464C;
+  --gmd-scrollbar-hover: #5A5E66;
+  color-scheme: dark;
+}
+
+html[data-gmd-mode="dark"][data-gmd-palette="amoled"] {
+  --gmd-bg: #000000;
+  --gmd-surface: #0A0A0C;
+  --gmd-surface-1: #141518;
+  --gmd-surface-2: #1E2024;
+  --gmd-surface-3: #292B31;
+  --gmd-compose-bg: #1D4E9E;
+  --gmd-compose-fg: #FFFFFF;
+  --gmd-nav-active-bg: #23314A;
+  --gmd-nav-active-fg: #D3E3FD;
+  --gmd-accent: #8AB4F8;
+  --gmd-text: #ECEEF2;
+  --gmd-text-muted: #989EA6;
+  --gmd-border: #222428;
+  --gmd-row-selected: #1C2A42;
+  --gmd-scrollbar-thumb: #2D3038;
+  --gmd-scrollbar-hover: #424652;
+}
+
+html[data-gmd-mode="dark"][data-gmd-palette="teal"] {
+  --gmd-bg: #0F1415;
+  --gmd-surface: #161D1E;
+  --gmd-surface-1: #1D2628;
+  --gmd-surface-2: #253033;
+  --gmd-surface-3: #303D40;
+  --gmd-compose-bg: #005A66;
+  --gmd-compose-fg: #D6F5FA;
+  --gmd-nav-active-bg: #224147;
+  --gmd-nav-active-fg: #BCECF3;
+  --gmd-accent: #7CD4DE;
+  --gmd-text: #E1E7E8;
+  --gmd-text-muted: #96A6A8;
+  --gmd-border: #2B3639;
+  --gmd-row-selected: #1E393F;
+  --gmd-scrollbar-thumb: #374548;
+  --gmd-scrollbar-hover: #4A5C60;
+}
+
+html[data-gmd-mode="dark"][data-gmd-palette="sage"] {
+  --gmd-bg: #101511;
+  --gmd-surface: #171E18;
+  --gmd-surface-1: #1F2720;
+  --gmd-surface-2: #273129;
+  --gmd-surface-3: #323F34;
+  --gmd-compose-bg: #1C5E3B;
+  --gmd-compose-fg: #D7F7E1;
+  --gmd-nav-active-bg: #284532;
+  --gmd-nav-active-fg: #C4EED0;
+  --gmd-accent: #87D29D;
+  --gmd-text: #E2E7E2;
+  --gmd-text-muted: #97A599;
+  --gmd-border: #2C372E;
+  --gmd-row-selected: #223B2B;
+  --gmd-scrollbar-thumb: #39463B;
+  --gmd-scrollbar-hover: #4D5E50;
+}
+
+html[data-gmd-mode="dark"][data-gmd-palette="lavender"] {
+  --gmd-bg: #141218;
+  --gmd-surface: #1C1922;
+  --gmd-surface-1: #24202B;
+  --gmd-surface-2: #2E2937;
+  --gmd-surface-3: #393344;
+  --gmd-compose-bg: #4C367D;
+  --gmd-compose-fg: #ECE1FF;
+  --gmd-nav-active-bg: #3D3256;
+  --gmd-nav-active-fg: #EADDFF;
+  --gmd-accent: #D0BCFF;
+  --gmd-text: #E7E2EC;
+  --gmd-text-muted: #A49CAE;
+  --gmd-border: #342E3E;
+  --gmd-row-selected: #342A4A;
+  --gmd-scrollbar-thumb: #453D52;
+  --gmd-scrollbar-hover: #5B506B;
+}
+
+html[data-gmd-mode="dark"][data-gmd-palette="rose"] {
+  --gmd-bg: #171212;
+  --gmd-surface: #20191A;
+  --gmd-surface-1: #282021;
+  --gmd-surface-2: #33282A;
+  --gmd-surface-3: #403234;
+  --gmd-compose-bg: #823039;
+  --gmd-compose-fg: #FFDFDF;
+  --gmd-nav-active-bg: #523034;
+  --gmd-nav-active-fg: #FFDAD9;
+  --gmd-accent: #F2B8B5;
+  --gmd-text: #ECE1E1;
+  --gmd-text-muted: #AC9B9C;
+  --gmd-border: #3B2F31;
+  --gmd-row-selected: #45292C;
+  --gmd-scrollbar-thumb: #4D3D40;
+  --gmd-scrollbar-hover: #644F53;
+}
+
+/* --------------------------------------------------------------------------
+   2. Light Mode Material You Color Palettes (Default stays 100% native)
+   -------------------------------------------------------------------------- */
+html[data-gmd-mode="light"][data-gmd-palette="amoled"] {
+  --gmd-l-bg: #F1F3F6;
+  --gmd-l-surface: #FFFFFF;
+  --gmd-l-surface-read: #EBEEF3;
+  --gmd-l-search-bg: #E3E7EE;
+  --gmd-l-compose-bg: #D4DCE8;
+  --gmd-l-compose-fg: #111827;
+  --gmd-l-nav-active-bg: #DCE2EC;
+  --gmd-l-nav-active-fg: #111827;
+  --gmd-l-accent: #334155;
+  --gmd-l-row-selected: #CBD5E1;
+  --gmd-l-border: #D8DDE6;
+}
+
+html[data-gmd-mode="light"][data-gmd-palette="teal"] {
+  --gmd-l-bg: #F1F7F8;
+  --gmd-l-surface: #FFFFFF;
+  --gmd-l-surface-read: #EBF4F5;
+  --gmd-l-search-bg: #E0EEF0;
+  --gmd-l-compose-bg: #B2EBF2;
+  --gmd-l-compose-fg: #002024;
+  --gmd-l-nav-active-bg: #CDE8EC;
+  --gmd-l-nav-active-fg: #051F23;
+  --gmd-l-accent: #006874;
+  --gmd-l-row-selected: #BCE6EC;
+  --gmd-l-border: #D6E4E6;
+}
+
+html[data-gmd-mode="light"][data-gmd-palette="sage"] {
+  --gmd-l-bg: #F2F7F3;
+  --gmd-l-surface: #FFFFFF;
+  --gmd-l-surface-read: #ECF4EE;
+  --gmd-l-search-bg: #E1EFE5;
+  --gmd-l-compose-bg: #C4EED0;
+  --gmd-l-compose-fg: #072111;
+  --gmd-l-nav-active-bg: #D1E8D5;
+  --gmd-l-nav-active-fg: #0C1F12;
+  --gmd-l-accent: #146C2E;
+  --gmd-l-row-selected: #C2E7CC;
+  --gmd-l-border: #D7E5DA;
+}
+
+html[data-gmd-mode="light"][data-gmd-palette="lavender"] {
+  --gmd-l-bg: #F6F3FA;
+  --gmd-l-surface: #FFFFFF;
+  --gmd-l-surface-read: #F2EEF9;
+  --gmd-l-search-bg: #EBE4F6;
+  --gmd-l-compose-bg: #EADDFF;
+  --gmd-l-compose-fg: #21005D;
+  --gmd-l-nav-active-bg: #E8DEF8;
+  --gmd-l-nav-active-fg: #1D192B;
+  --gmd-l-accent: #6750A4;
+  --gmd-l-row-selected: #DFD2F6;
+  --gmd-l-border: #E3DCEF;
+}
+
+html[data-gmd-mode="light"][data-gmd-palette="rose"] {
+  --gmd-l-bg: #FAF3F4;
+  --gmd-l-surface: #FFFFFF;
+  --gmd-l-surface-read: #F7EEEF;
+  --gmd-l-search-bg: #F4E3E4;
+  --gmd-l-compose-bg: #FFDAD9;
+  --gmd-l-compose-fg: #410006;
+  --gmd-l-nav-active-bg: #F9DEDC;
+  --gmd-l-nav-active-fg: #31111D;
+  --gmd-l-accent: #B3261E;
+  --gmd-l-row-selected: #F7CFCF;
+  --gmd-l-border: #ECDCDF;
+}
+
+/* Light Mode Non-Default Palette Application */
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) body,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) body.aAU,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .wl,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .nH.bkL,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) header,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) #gb,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .gb_Pa,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .gb_Qd,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .gb_Sd,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .aeN,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .aqn,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .aAw,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .akc,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .ajl,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .bAw {
+  background-color: var(--gmd-l-bg) !important;
+}
+
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) form[role="search"],
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .gb_ve,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .gb_ze,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .gb_Xe,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .aJf {
+  background-color: var(--gmd-l-search-bg) !important;
+}
+
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .z0 > .L3,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .T-I.T-I-KE.L3 {
+  background-color: var(--gmd-l-compose-bg) !important;
+  color: var(--gmd-l-compose-fg) !important;
+}
+
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .TO.nZ,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .TO.nZ:hover,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .aim .nZ,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .aim .nZ:hover,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) [data-gmd-active-pill="true"] {
+  background-color: var(--gmd-l-nav-active-bg) !important;
+}
+
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .TO.nZ .nU > .n0,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .TO.nZ .nU > a,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .TO.nZ .bsU,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .aim .nZ .n0 {
+  color: var(--gmd-l-nav-active-fg) !important;
+}
+
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) tr.zA.yO {
+  background-color: var(--gmd-l-surface-read) !important;
+}
+
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) tr.zA.x7,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) tr.zA.x7:hover {
+  background-color: var(--gmd-l-row-selected) !important;
+}
+
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .aAy.J-KU-KO .aKz,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .J-KU.J-KU-KO .aKz {
+  color: var(--gmd-l-accent) !important;
+}
+
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .aAy.J-KU-KO::before,
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .aAy.J-KU-KO .aKi {
+  background-color: var(--gmd-l-accent) !important;
+}
+
+html[data-gmd-mode="light"]:not([data-gmd-palette="default"]) .Kj-JD-Jl button.J-at1-auR {
+  background-color: var(--gmd-l-accent) !important;
+  color: #FFFFFF !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Dark Mode Base Shell, Loading Splash & Scrollbars
+   -------------------------------------------------------------------------- */
+html[data-gmd-mode="dark"],
+html[data-gmd-mode="dark"] body,
+html[data-gmd-mode="dark"] body.aAU,
+html[data-gmd-mode="dark"] .wl,
+html[data-gmd-mode="dark"] .nH.bkL,
+html[data-gmd-mode="dark"] .nH.oy8Mbf,
+html[data-gmd-mode="dark"] #loading {
+  background-color: var(--gmd-bg) !important;
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] #loading .msg,
+html[data-gmd-mode="dark"] #loading .msgb,
+html[data-gmd-mode="dark"] #loading .la-m,
+html[data-gmd-mode="dark"] #loading span,
+html[data-gmd-mode="dark"] #loading div,
+html[data-gmd-mode="dark"] #stb {
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] #loading .la-r,
+html[data-gmd-mode="dark"] #loading .la-k {
+  background-color: var(--gmd-surface-2) !important;
+}
+
+html[data-gmd-mode="dark"] #loading .la-i {
+  background-color: var(--gmd-accent) !important;
+}
+
+html[data-gmd-mode="dark"] #loading svg[data-gmd-svg-tint="true"] path {
+  fill: var(--gmd-text-muted) !important;
+}
+
+/* Sleek dark scrollbars */
+html[data-gmd-mode="dark"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html[data-gmd-mode="dark"] ::-webkit-scrollbar-track {
+  background: var(--gmd-surface);
+}
+
+html[data-gmd-mode="dark"] ::-webkit-scrollbar-thumb {
+  background-color: var(--gmd-scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+html[data-gmd-mode="dark"] ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--gmd-scrollbar-hover);
+}
+
+/* --------------------------------------------------------------------------
+   4. Top Header, Search Bar, Status Pill & Right Controls
+   -------------------------------------------------------------------------- */
+html[data-gmd-mode="dark"] header,
+html[data-gmd-mode="dark"] #gb,
+html[data-gmd-mode="dark"] .gb_Pa,
+html[data-gmd-mode="dark"] .gb_Qd,
+html[data-gmd-mode="dark"] .gb_Sd,
+html[data-gmd-mode="dark"] .gb_Td,
+html[data-gmd-mode="dark"] .gb_Ud,
+html[data-gmd-mode="dark"] .gb_xd,
+html[data-gmd-mode="dark"] .gb_zd {
+  background-color: var(--gmd-bg) !important;
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] header a,
+html[data-gmd-mode="dark"] header span,
+html[data-gmd-mode="dark"] .gb_Vd,
+html[data-gmd-mode="dark"] .gb_Zc,
+html[data-gmd-mode="dark"] .gb_0c {
+  color: var(--gmd-text) !important;
+}
+
+/* Search Bar ("Ask Gmail" / "Search mail") */
+html[data-gmd-mode="dark"] form[role="search"],
+html[data-gmd-mode="dark"] .gb_ve,
+html[data-gmd-mode="dark"] .gb_ze,
+html[data-gmd-mode="dark"] .gb_Xe,
+html[data-gmd-mode="dark"] .aJf,
+html[data-gmd-mode="dark"] .gb_Bf,
+html[data-gmd-mode="dark"] form[role="search"] > div {
+  background-color: var(--gmd-surface-2) !important;
+  color: var(--gmd-text) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-gmd-mode="dark"] form[role="search"] button,
+html[data-gmd-mode="dark"] .gb_ve button,
+html[data-gmd-mode="dark"] .gb_ze button,
+html[data-gmd-mode="dark"] .gb_Xe button,
+html[data-gmd-mode="dark"] .aJf button {
+  background-color: transparent !important;
+}
+
+html[data-gmd-mode="dark"] form[role="search"] button:hover,
+html[data-gmd-mode="dark"] .gb_ve button:hover,
+html[data-gmd-mode="dark"] .gb_ze button:hover,
+html[data-gmd-mode="dark"] .gb_Xe button:hover,
+html[data-gmd-mode="dark"] .aJf button:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-gmd-mode="dark"] form[role="search"]:focus-within,
+html[data-gmd-mode="dark"] .gb_ve:focus-within,
+html[data-gmd-mode="dark"] .gb_ze.gb_Ae,
+html[data-gmd-mode="dark"] .gb_Xe.gb_Ye,
+html[data-gmd-mode="dark"] .aJf:focus-within {
+  background-color: var(--gmd-surface-2) !important;
+  border-color: var(--gmd-border) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+}
+
+html[data-gmd-mode="dark"] form[role="search"] input,
+html[data-gmd-mode="dark"] input[name="q"],
+html[data-gmd-mode="dark"] .gb_cf,
+html[data-gmd-mode="dark"] .gb_df,
+html[data-gmd-mode="dark"] .gb_hf {
+  background-color: transparent !important;
+  color: var(--gmd-text) !important;
+  caret-color: var(--gmd-accent) !important;
+}
+
+html[data-gmd-mode="dark"] form[role="search"] input::placeholder,
+html[data-gmd-mode="dark"] input[name="q"]::placeholder {
+  color: var(--gmd-text-muted) !important;
+  opacity: 1 !important;
+}
+
+/* Search autocomplete, chips & filter popup — unified surface-2 */
+html[data-gmd-mode="dark"] .gstl_50,
+html[data-gmd-mode="dark"] .gssb_c,
+html[data-gmd-mode="dark"] .gssb_e,
+html[data-gmd-mode="dark"] .asor_a,
+html[data-gmd-mode="dark"] .aW6,
+html[data-gmd-mode="dark"] .ZF-Av,
+html[data-gmd-mode="dark"] .ZF-zT,
+html[data-gmd-mode="dark"] table.gssb_m,
+html[data-gmd-mode="dark"] .gssb_e > tbody,
+html[data-gmd-mode="dark"] .gssb_e tr,
+html[data-gmd-mode="dark"] .gstl_50 [role="listbox"],
+html[data-gmd-mode="dark"] .gstl_50 [role="option"] {
+  background-color: var(--gmd-surface-2) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] .gssb_i,
+html[data-gmd-mode="dark"] .gssb_a:hover,
+html[data-gmd-mode="dark"] .asor_e:hover,
+html[data-gmd-mode="dark"] .gssb_e tr:hover,
+html[data-gmd-mode="dark"] .gstl_50 [role="option"]:hover {
+  background-color: var(--gmd-surface-3) !important;
+}
+
+html[data-gmd-mode="dark"] .gssb_e td,
+html[data-gmd-mode="dark"] .gssb_e span,
+html[data-gmd-mode="dark"] .gstl_50 span,
+html[data-gmd-mode="dark"] .gstl_50 div,
+html[data-gmd-mode="dark"] .ZF-Av label,
+html[data-gmd-mode="dark"] .ZF-Av span {
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] .gssb_e .aW8,
+html[data-gmd-mode="dark"] .gssb_e .asor_b,
+html[data-gmd-mode="dark"] .gssb_e .asor_d,
+html[data-gmd-mode="dark"] .gstl_50 .asor_c,
+html[data-gmd-mode="dark"] .gssb_e .aW7 {
+  color: var(--gmd-text-muted) !important;
+}
+
+html[data-gmd-mode="dark"] .gssb_e button,
+html[data-gmd-mode="dark"] .gstl_50 button,
+html[data-gmd-mode="dark"] .aW6 button {
+  background-color: var(--gmd-surface-3) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] .gssb_e td img,
+html[data-gmd-mode="dark"] .asor_b::before,
+html[data-gmd-mode="dark"] .asor_d::before {
+  filter: brightness(0) invert(0.86) !important;
+}
+
+html[data-gmd-mode="dark"] .ZF-Av input,
+html[data-gmd-mode="dark"] .ZF-Av select,
+html[data-gmd-mode="dark"] .ZF-Av .J-JN-M-I {
+  background-color: var(--gmd-surface-1) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+/* Status Pill ("Active") & Smart Pills */
+html[data-gmd-mode="dark"] .bAg,
+html[data-gmd-mode="dark"] .a8V,
+html[data-gmd-mode="dark"] [data-tooltip*="status" i],
+html[data-gmd-mode="dark"] [data-gmd-surface-pill="true"] {
+  background-color: var(--gmd-surface-2) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-surface-pill="true"]:hover {
+  background-color: var(--gmd-surface-3) !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-surface-pill="true"] span,
+html[data-gmd-mode="dark"] [data-gmd-surface-pill="true"] div {
+  color: var(--gmd-text) !important;
+  background-color: transparent !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-calendar-pill] svg,
+html[data-gmd-mode="dark"] [data-gmd-calendar-pill] img,
+html[data-gmd-mode="dark"] [data-gmd-calendar-pill] .aKp,
+html[data-gmd-mode="dark"] [data-gmd-calendar-pill] .apW,
+html[data-gmd-mode="dark"] [data-gmd-calendar-pill]::before,
+html[data-gmd-mode="dark"] [data-gmd-calendar-pill]::after,
+html[data-gmd-mode="dark"] [data-gmd-calendar-pill] .aKp::before,
+html[data-gmd-mode="dark"] [data-gmd-calendar-pill] .apW::before {
+  color: var(--gmd-accent) !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-dark-surface="true"] {
+  background-color: var(--gmd-surface) !important;
+  border-color: var(--gmd-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-gmd-mode="dark"] header [role="button"]:hover,
+html[data-gmd-mode="dark"] .gb_B:hover,
+html[data-gmd-mode="dark"] .gb_D:hover,
+html[data-gmd-mode="dark"] .gb_Pe:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Left Navigation Rail (Mail / Chat / Meet) & Left Drawer
+   -------------------------------------------------------------------------- */
+html[data-gmd-mode="dark"] .aeN,
+html[data-gmd-mode="dark"] .aqn,
+html[data-gmd-mode="dark"] .aAw,
+html[data-gmd-mode="dark"] .akc,
+html[data-gmd-mode="dark"] .ajl,
+html[data-gmd-mode="dark"] .aeO,
+html[data-gmd-mode="dark"] .bhZ,
+html[data-gmd-mode="dark"] .wT {
+  background-color: var(--gmd-bg) !important;
+  color: var(--gmd-text) !important;
+}
+
+/* Left slim rail text & active pill */
+html[data-gmd-mode="dark"] .aqn *,
+html[data-gmd-mode="dark"] .aeO *,
+html[data-gmd-mode="dark"] .Xa * {
+  color: var(--gmd-text-muted) !important;
+}
+
+html[data-gmd-mode="dark"] .aqn .Xa.apv *,
+html[data-gmd-mode="dark"] .aqn [aria-selected="true"] *,
+html[data-gmd-mode="dark"] .aqn [data-gmd-active-pill="true"] *,
+html[data-gmd-mode="dark"] .aqn .Xa:hover * {
+  color: var(--gmd-nav-active-fg) !important;
+}
+
+html[data-gmd-mode="dark"] .aqn .Xa.apv .V6,
+html[data-gmd-mode="dark"] .aqn [aria-selected="true"] .V6,
+html[data-gmd-mode="dark"] .aqn .apv .apW,
+html[data-gmd-mode="dark"] .aAw .apv .apW,
+html[data-gmd-mode="dark"] .aqn .Xa:hover .V6,
+html[data-gmd-mode="dark"] [data-gmd-active-pill="true"] {
+  background-color: var(--gmd-nav-active-bg) !important;
+  color: var(--gmd-nav-active-fg) !important;
+}
+
+/* Compose Button */
+html[data-gmd-mode="dark"] .z0 > .L3,
+html[data-gmd-mode="dark"] .T-I.T-I-KE.L3 {
+  background-color: var(--gmd-compose-bg) !important;
+  color: var(--gmd-compose-fg) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-gmd-mode="dark"] .z0 > .L3:hover,
+html[data-gmd-mode="dark"] .T-I.T-I-KE.L3:hover {
+  filter: brightness(1.1) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-gmd-mode="dark"] .z0 > .L3::before,
+html[data-gmd-mode="dark"] .T-I.T-I-KE.L3::before {
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+}
+
+/* Navigation items & Active Inbox Pill */
+html[data-gmd-mode="dark"] .TO,
+html[data-gmd-mode="dark"] .aim,
+html[data-gmd-mode="dark"] .CL,
+html[data-gmd-mode="dark"] .TN {
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] .TO .nU > .n0,
+html[data-gmd-mode="dark"] .TO .nU > a,
+html[data-gmd-mode="dark"] .TO .bsU,
+html[data-gmd-mode="dark"] .CL .CK,
+html[data-gmd-mode="dark"] .n4 .CJ {
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] .TO:not(.nZ):hover,
+html[data-gmd-mode="dark"] .CL:hover,
+html[data-gmd-mode="dark"] .n4:hover {
+  background-color: var(--gmd-surface-2) !important;
+}
+
+html[data-gmd-mode="dark"] .TO.nZ,
+html[data-gmd-mode="dark"] .TO.nZ:hover,
+html[data-gmd-mode="dark"] .aim .nZ,
+html[data-gmd-mode="dark"] .aim .nZ:hover {
+  background-color: var(--gmd-nav-active-bg) !important;
+}
+
+html[data-gmd-mode="dark"] .TO.nZ .nU > .n0,
+html[data-gmd-mode="dark"] .TO.nZ .nU > a,
+html[data-gmd-mode="dark"] .TO.nZ .bsU,
+html[data-gmd-mode="dark"] .aim .nZ .n0,
+html[data-gmd-mode="dark"] .aim .nZ .bsU {
+  color: var(--gmd-nav-active-fg) !important;
+}
+
+/* Labels Section Heading */
+html[data-gmd-mode="dark"] .alO,
+html[data-gmd-mode="dark"] .n6,
+html[data-gmd-mode="dark"] .aKj,
+html[data-gmd-mode="dark"] .aj9,
+html[data-gmd-mode="dark"] .aeN [role="heading"],
+html[data-gmd-mode="dark"] .aeN .aAw span {
+  color: var(--gmd-text-muted) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Main Inbox Container, Action Toolbar & Category Tabs
+   -------------------------------------------------------------------------- */
+html[data-gmd-mode="dark"] .bkK > .nH,
+html[data-gmd-mode="dark"] .AO,
+html[data-gmd-mode="dark"] .aeF,
+html[data-gmd-mode="dark"] .aia,
+html[data-gmd-mode="dark"] .nH.aqk,
+html[data-gmd-mode="dark"] .nH.bkK,
+html[data-gmd-mode="dark"] .Tm,
+html[data-gmd-mode="dark"] .aeJ,
+html[data-gmd-mode="dark"] .nH.g.id,
+html[data-gmd-mode="dark"] .F.cf.zt {
+  background-color: var(--gmd-surface) !important;
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] .bkK > .nH {
+  border: 1px solid var(--gmd-border) !important;
+}
+
+/* Action Toolbar */
+html[data-gmd-mode="dark"] .G-atb,
+html[data-gmd-mode="dark"] .aeH,
+html[data-gmd-mode="dark"] .D.E.G-atb,
+html[data-gmd-mode="dark"] .aqK,
+html[data-gmd-mode="dark"] .iH > div {
+  background-color: var(--gmd-surface) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-gmd-mode="dark"] .G-atb::before {
+  background-color: var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] .T-I-ax7:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .T-I-ax7:not(.M9 *):not(.nH.Hd *):not(.AD *) .J-J5-Ji,
+html[data-gmd-mode="dark"] .Dj,
+html[data-gmd-mode="dark"] .amH,
+html[data-gmd-mode="dark"] .Di,
+html[data-gmd-mode="dark"] .ar5 {
+  color: var(--gmd-text-muted) !important;
+}
+
+html[data-gmd-mode="dark"] .T-I-ax7:not(.M9 *):not(.nH.Hd *):not(.AD *):hover,
+html[data-gmd-mode="dark"] .amD:hover,
+html[data-gmd-mode="dark"] .G-Ni .T-I:hover,
+html[data-gmd-mode="dark"] .adI:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Search filter bar inside main view */
+html[data-gmd-mode="dark"] .aou,
+html[data-gmd-mode="dark"] .aox,
+html[data-gmd-mode="dark"] .H2,
+html[data-gmd-mode="dark"] .bJX,
+html[data-gmd-mode="dark"] .aKs {
+  background-color: var(--gmd-surface) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] .bJX .T-I,
+html[data-gmd-mode="dark"] .aou .T-I {
+  background-color: var(--gmd-surface-2) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+/* Category Tabs */
+html[data-gmd-mode="dark"] .aKm,
+html[data-gmd-mode="dark"] .aKx,
+html[data-gmd-mode="dark"] .aAy,
+html[data-gmd-mode="dark"] .aRz,
+html[data-gmd-mode="dark"] .J-KU {
+  background-color: var(--gmd-surface) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] .aAy .aKz,
+html[data-gmd-mode="dark"] .J-KU .aKz {
+  color: var(--gmd-text-muted) !important;
+}
+
+html[data-gmd-mode="dark"] .aAy:hover,
+html[data-gmd-mode="dark"] .J-KU:hover {
+  background-color: var(--gmd-surface-1) !important;
+}
+
+html[data-gmd-mode="dark"] .aAy.J-KU-KO .aKz,
+html[data-gmd-mode="dark"] .J-KU.J-KU-KO .aKz,
+html[data-gmd-mode="dark"] .aAy[aria-selected="true"] .aKz {
+  color: var(--gmd-accent) !important;
+}
+
+html[data-gmd-mode="dark"] .aAy.J-KU-KO::before,
+html[data-gmd-mode="dark"] .aAy.J-KU-KO .aKi,
+html[data-gmd-mode="dark"] .J-KU-KO.aAy .aKi {
+  background-color: var(--gmd-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Email List Rows (Read, Unread, Hover, Selected & Quick Actions)
+   -------------------------------------------------------------------------- */
+html[data-gmd-mode="dark"] tr.zA {
+  border-color: var(--gmd-border) !important;
+  box-shadow: inset 0 -1px 0 0 var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] tr.zA > td {
+  border-color: var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] tr.zA.yO {
+  background-color: var(--gmd-surface) !important;
+  color: var(--gmd-text-muted) !important;
+}
+
+html[data-gmd-mode="dark"] tr.zA.yO .yW,
+html[data-gmd-mode="dark"] tr.zA.yO .yP,
+html[data-gmd-mode="dark"] tr.zA.yO .zF,
+html[data-gmd-mode="dark"] tr.zA.yO .bog,
+html[data-gmd-mode="dark"] tr.zA.yO .bqe {
+  color: var(--gmd-text) !important;
+  opacity: 0.9;
+}
+
+html[data-gmd-mode="dark"] tr.zA.yO .y2,
+html[data-gmd-mode="dark"] tr.zA.yO .xW {
+  color: var(--gmd-text-muted) !important;
+}
+
+html[data-gmd-mode="dark"] tr.zA.zE {
+  background-color: var(--gmd-surface-1) !important;
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] tr.zA.zE .yW,
+html[data-gmd-mode="dark"] tr.zA.zE .zF,
+html[data-gmd-mode="dark"] tr.zA.zE .bog,
+html[data-gmd-mode="dark"] tr.zA.zE .bqe,
+html[data-gmd-mode="dark"] tr.zA.zE .xW {
+  color: #FFFFFF !important;
+}
+
+html[data-gmd-mode="dark"] tr.zA.zE .y2 {
+  color: var(--gmd-text-muted) !important;
+}
+
+html[data-gmd-mode="dark"] tr.zA:hover {
+  background-color: var(--gmd-surface-2) !important;
+  box-shadow: inset 1px 0 0 var(--gmd-border), inset -1px 0 0 var(--gmd-border), 0 1px 3px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-gmd-mode="dark"] tr.zA.x7,
+html[data-gmd-mode="dark"] tr.zA.x7:hover {
+  background-color: var(--gmd-row-selected) !important;
+}
+
+/* Hover quick action icons (Archive, Delete, Mark unread, Snooze) */
+html[data-gmd-mode="dark"] tr.zA .bqY {
+  background-color: transparent !important;
+}
+
+html[data-gmd-mode="dark"] tr.zA .bqX {
+  opacity: 0.95 !important;
+}
+
+html[data-gmd-mode="dark"] tr.zA .bqX::before,
+html[data-gmd-mode="dark"] tr.zA .bqX::after,
+html[data-gmd-mode="dark"] tr.zA .bqX > *::before,
+html[data-gmd-mode="dark"] tr.zA .bqX .T-I-J3,
+html[data-gmd-mode="dark"] tr.zA .brq::before,
+html[data-gmd-mode="dark"] tr.zA .bru::before,
+html[data-gmd-mode="dark"] tr.zA .brr::before,
+html[data-gmd-mode="dark"] tr.zA .brv::before {
+  filter: brightness(0) invert(0.9) !important;
+  opacity: 0.92 !important;
+}
+
+html[data-gmd-mode="dark"] tr.zA .bqX:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  border-radius: 50%;
+}
+
+/* Attachment chips in inbox list */
+html[data-gmd-mode="dark"] .brc,
+html[data-gmd-mode="dark"] .brg {
+  background-color: var(--gmd-surface-2) !important;
+  border-color: var(--gmd-border) !important;
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] .brc:hover {
+  background-color: var(--gmd-surface-3) !important;
+}
+
+/* Empty inbox / section headers / Select-all banner */
+html[data-gmd-mode="dark"] .TD,
+html[data-gmd-mode="dark"] .TC,
+html[data-gmd-mode="dark"] .ya,
+html[data-gmd-mode="dark"] .Wg {
+  background-color: var(--gmd-surface-1) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] .ya .x2,
+html[data-gmd-mode="dark"] .TC a,
+html[data-gmd-mode="dark"] .x8 {
+  color: var(--gmd-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Thread / Email Reading View (No white gutters, no white bottom bar!)
+   -------------------------------------------------------------------------- */
+html[data-gmd-mode="dark"] .nH.if,
+html[data-gmd-mode="dark"] .iY,
+html[data-gmd-mode="dark"] .Bs,
+html[data-gmd-mode="dark"] .Bu,
+html[data-gmd-mode="dark"] .Bu.y3,
+html[data-gmd-mode="dark"] .nH.V8djrc,
+html[data-gmd-mode="dark"] .ha,
+html[data-gmd-mode="dark"] .h7,
+html[data-gmd-mode="dark"] .kv,
+html[data-gmd-mode="dark"] .kQ,
+html[data-gmd-mode="dark"] .ky,
+html[data-gmd-mode="dark"] .adn,
+html[data-gmd-mode="dark"] .ads,
+html[data-gmd-mode="dark"] .gs,
+html[data-gmd-mode="dark"] .hi,
+html[data-gmd-mode="dark"] .hx,
+html[data-gmd-mode="dark"] .nH.hx,
+html[data-gmd-mode="dark"] .gA,
+html[data-gmd-mode="dark"] .gA.gt,
+html[data-gmd-mode="dark"] .nr:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .amn,
+html[data-gmd-mode="dark"] .acm,
+html[data-gmd-mode="dark"] .adx,
+html[data-gmd-mode="dark"] .nH.aHU {
+  background-color: var(--gmd-surface) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] .nH.qY {
+  background-color: var(--gmd-surface-1) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] .nH.qY .tl.W4,
+html[data-gmd-mode="dark"] .nH.qY .tl.W3,
+html[data-gmd-mode="dark"] .nH.qY [style*="store_black_20dp"],
+html[data-gmd-mode="dark"] .nH.qY [style*="shopping_cart_black_20dp"] {
+  filter: brightness(0) invert(0.88) !important;
+  opacity: 1 !important;
+}
+
+html[data-gmd-mode="dark"] .ha h2.hP {
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] .gD,
+html[data-gmd-mode="dark"] .gD span,
+html[data-gmd-mode="dark"] .go,
+html[data-gmd-mode="dark"] .gK {
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] .g2,
+html[data-gmd-mode="dark"] .hb,
+html[data-gmd-mode="dark"] .g3,
+html[data-gmd-mode="dark"] .iw,
+html[data-gmd-mode="dark"] .iA {
+  color: var(--gmd-text-muted) !important;
+}
+
+html[data-gmd-mode="dark"] .kv .Bk,
+html[data-gmd-mode="dark"] .kQ .Bk {
+  background-color: var(--gmd-surface-1) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] .ajA,
+html[data-gmd-mode="dark"] .ajB {
+  background-color: var(--gmd-surface-2) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+/* Thread subject Inbox tag & smart chips ("Add to Calendar") */
+html[data-gmd-mode="dark"] .ha .hN,
+html[data-gmd-mode="dark"] .ha .hO {
+  background-color: var(--gmd-surface-2) !important;
+  color: var(--gmd-text) !important;
+}
+
+/* Remove white wrapper/border around bottom Reply/Forward bar */
+html[data-gmd-mode="dark"] .nH.if,
+html[data-gmd-mode="dark"] .nH.if > div,
+html[data-gmd-mode="dark"] .iY,
+html[data-gmd-mode="dark"] .iY > div,
+html[data-gmd-mode="dark"] .Bs,
+html[data-gmd-mode="dark"] .Bu,
+html[data-gmd-mode="dark"] .Bu > div,
+html[data-gmd-mode="dark"] .gA,
+html[data-gmd-mode="dark"] .gA.gt,
+html[data-gmd-mode="dark"] .amn,
+html[data-gmd-mode="dark"] .hi,
+html[data-gmd-mode="dark"] .hx,
+html[data-gmd-mode="dark"] .nH.hx,
+html[data-gmd-mode="dark"] .nH.aHU,
+html[data-gmd-mode="dark"] .acm,
+html[data-gmd-mode="dark"] .adx {
+  background-color: var(--gmd-surface) !important;
+  border-color: var(--gmd-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-gmd-mode="dark"] .gA.gt::before,
+html[data-gmd-mode="dark"] .gA.gt::after,
+html[data-gmd-mode="dark"] .amn::before,
+html[data-gmd-mode="dark"] .amn::after {
+  border-color: var(--gmd-border) !important;
+  box-shadow: none !important;
+}
+
+/* Email message body base (always light/white for fast rendering & native readability) */
+html[data-gmd-mode="dark"] .ii.gt,
+html[data-gmd-mode="dark"] .ii.gt .a3s.aiL,
+html[data-gmd-mode="dark"] .a3s.aiL {
+  background-color: #FFFFFF !important;
+  color: #222222 !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+}
+
+html[data-gmd-mode="dark"] .ii.gt .a3s.aiL a:not([style*="background"]) {
+  color: #1155CC !important;
+}
+
+/* Reply / Reply all / Forward & Emoji Reaction pill buttons */
+html[data-gmd-mode="dark"] .amn > .ams,
+html[data-gmd-mode="dark"] .amn .ams,
+html[data-gmd-mode="dark"] .amn [role="button"],
+html[data-gmd-mode="dark"] .amn button,
+html[data-gmd-mode="dark"] .bkG,
+html[data-gmd-mode="dark"] .bkH,
+html[data-gmd-mode="dark"] .bkI {
+  background-color: var(--gmd-surface-2) !important;
+  color: var(--gmd-text) !important;
+  border: 1px solid var(--gmd-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-gmd-mode="dark"] .amn > .ams:hover,
+html[data-gmd-mode="dark"] .amn .ams:hover,
+html[data-gmd-mode="dark"] .amn [role="button"]:hover,
+html[data-gmd-mode="dark"] .amn button:hover,
+html[data-gmd-mode="dark"] .bkG:hover,
+html[data-gmd-mode="dark"] .bkH:hover,
+html[data-gmd-mode="dark"] .bkI:hover {
+  background-color: var(--gmd-surface-3) !important;
+}
+
+html[data-gmd-mode="dark"] .hq,
+html[data-gmd-mode="dark"] .aZo,
+html[data-gmd-mode="dark"] .aQy,
+html[data-gmd-mode="dark"] .aZp,
+html[data-gmd-mode="dark"] .aQA {
+  background-color: var(--gmd-surface-2) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] .l2.pf,
+html[data-gmd-mode="dark"] .md,
+html[data-gmd-mode="dark"] .ma,
+html[data-gmd-mode="dark"] .l6,
+html[data-gmd-mode="dark"] .aeG {
+  background-color: transparent !important;
+  color: var(--gmd-text-muted) !important;
+}
+
+html[data-gmd-mode="dark"] .l2.pf a,
+html[data-gmd-mode="dark"] .md a,
+html[data-gmd-mode="dark"] .ma a {
+  color: var(--gmd-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. Right Rail (Keep Gemini Pane in Light Mode!), Menus, Settings, Dialogs
+   -------------------------------------------------------------------------- */
+/* Darken the slim far-right companion icon rail, NOT expanded Gemini pane */
+html[data-gmd-mode="dark"] .bAw,
+html[data-gmd-mode="dark"] .brC-aT5-aOt-Jw,
+html[data-gmd-mode="dark"] .brC-dA-I-Jw {
+  background-color: var(--gmd-bg) !important;
+  border-color: var(--gmd-border) !important;
+  color: var(--gmd-text) !important;
+}
+
+/* Do not monochromize the colored Calendar, Keep, Tasks, and Contacts icons. */
+html[data-gmd-mode="dark"] .bAw .aT5-aOt-I:not([aria-label="Get Add-ons"]):not([aria-label*="side panel" i]):not([data-tooltip*="side panel" i]),
+html[data-gmd-mode="dark"] .bAw .aT5-aOt-I:not([aria-label="Get Add-ons"]):not([aria-label*="side panel" i]):not([data-tooltip*="side panel" i]) *,
+html[data-gmd-mode="dark"] .bAw .aT5-aOt-I:not([aria-label="Get Add-ons"]):not([aria-label*="side panel" i]):not([data-tooltip*="side panel" i])::before,
+html[data-gmd-mode="dark"] .bAw .aT5-aOt-I:not([aria-label="Get Add-ons"]):not([aria-label*="side panel" i]):not([data-tooltip*="side panel" i])::after {
+  filter: none !important;
+  opacity: 1 !important;
+  color: #202124 !important;
+}
+
+/* Preserve Gemini side panel body in Light Mode, make Gemini header text crisp white */
+html[data-gmd-mode="dark"] [data-gmd-gemini-pane="true"] {
+  color-scheme: light !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-gemini-pane="true"] > div:first-child,
+html[data-gmd-mode="dark"] [data-gmd-gemini-pane="true"] > header,
+html[data-gmd-mode="dark"] [data-gmd-gemini-pane="true"] [role="banner"] {
+  background-color: var(--gmd-bg) !important;
+  color: #FFFFFF !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-gemini-pane="true"] > div:first-child *,
+html[data-gmd-mode="dark"] [data-gmd-gemini-pane="true"] > header *,
+html[data-gmd-mode="dark"] [data-gmd-gemini-pane="true"] [role="banner"] *,
+html[data-gmd-mode="dark"] [data-gmd-gemini-text="true"] {
+  color: #FFFFFF !important;
+}
+
+/* Dropdowns, Status Menu & Context Menus */
+html[data-gmd-mode="dark"] .J-M,
+html[data-gmd-mode="dark"] .aX:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .J-M-Jz,
+html[data-gmd-mode="dark"] .JPdR6b,
+html[data-gmd-mode="dark"] .XvhY1d,
+html[data-gmd-mode="dark"] .VfPpkd-xl07Ob-XxIAqe,
+html[data-gmd-mode="dark"] [role="menu"]:not([data-gmd-gemini-pane="true"] *):not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] [role="listbox"]:not([data-gmd-gemini-pane="true"] *):not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] [data-gmd-dark-popup="true"] {
+  background-color: var(--gmd-surface-2) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-dark-popup="true"] *:not(svg):not(path):not(circle),
+html[data-gmd-mode="dark"] .JPdR6b *:not(svg):not(path):not(circle),
+html[data-gmd-mode="dark"] .VfPpkd-xl07Ob-XxIAqe *:not(svg):not(path):not(circle),
+html[data-gmd-mode="dark"] .J-N,
+html[data-gmd-mode="dark"] .J-LC,
+html[data-gmd-mode="dark"] .J-JK,
+html[data-gmd-mode="dark"] .J-Ph,
+html[data-gmd-mode="dark"] [role="menuitem"],
+html[data-gmd-mode="dark"] [role="menuitemcheckbox"],
+html[data-gmd-mode="dark"] [role="menuitemradio"] {
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] .J-N-JT,
+html[data-gmd-mode="dark"] .J-LC-JT,
+html[data-gmd-mode="dark"] .J-N:hover,
+html[data-gmd-mode="dark"] .J-LC:hover,
+html[data-gmd-mode="dark"] .J-JK:hover,
+html[data-gmd-mode="dark"] .z80M1:hover,
+html[data-gmd-mode="dark"] [role="menuitem"]:hover,
+html[data-gmd-mode="dark"] [role="menuitemcheckbox"]:hover,
+html[data-gmd-mode="dark"] [role="menuitemradio"]:hover {
+  background-color: var(--gmd-surface-3) !important;
+}
+
+html[data-gmd-mode="dark"] .J-Kh,
+html[data-gmd-mode="dark"] [data-gmd-dark-popup="true"] [role="separator"],
+html[data-gmd-mode="dark"] [data-gmd-dark-popup="true"] hr {
+  border-color: var(--gmd-border) !important;
+}
+
+/* Quick Settings Drawer & Full Settings */
+html[data-gmd-mode="dark"] .IU,
+html[data-gmd-mode="dark"] .IT,
+html[data-gmd-mode="dark"] .IS,
+html[data-gmd-mode="dark"] .IQ,
+html[data-gmd-mode="dark"] .v7:not(.M9 *):not(.nH.Hd *):not(.AD *):not(.aoO),
+html[data-gmd-mode="dark"] .r7,
+html[data-gmd-mode="dark"] .dt,
+html[data-gmd-mode="dark"] .C6,
+html[data-gmd-mode="dark"] .r4 {
+  background-color: var(--gmd-surface-1) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] .IU :not(a):not(.rB):not([role="link"]):not(button) {
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] .IU button,
+html[data-gmd-mode="dark"] .IU .rB,
+html[data-gmd-mode="dark"] .IU a,
+html[data-gmd-mode="dark"] .IU [role="link"],
+html[data-gmd-mode="dark"] .v7 a,
+html[data-gmd-mode="dark"] .r4 a {
+  color: var(--gmd-accent) !important;
+}
+
+html[data-gmd-mode="dark"] .IU [aria-label*="Close" i],
+html[data-gmd-mode="dark"] .IU [aria-label*="Close" i]::before,
+html[data-gmd-mode="dark"] .IT [role="button"],
+html[data-gmd-mode="dark"] .IT [role="button"]::before {
+  color: var(--gmd-text) !important;
+  filter: brightness(0) invert(0.88) !important;
+}
+
+html[data-gmd-mode="dark"] .v7 input,
+html[data-gmd-mode="dark"] .v7 select,
+html[data-gmd-mode="dark"] .v7 textarea,
+html[data-gmd-mode="dark"] .r4 input,
+html[data-gmd-mode="dark"] .r4 select,
+html[data-gmd-mode="dark"] .r4 textarea {
+  background-color: var(--gmd-surface-2) !important;
+  color: var(--gmd-text) !important;
+  border: 1px solid var(--gmd-border) !important;
+}
+
+/* Preserve Compose Window (floating & inline) in its original light appearance */
+html[data-gmd-mode="dark"] .dw,
+html[data-gmd-mode="dark"] .nH.Hd,
+html[data-gmd-mode="dark"] .AD,
+html[data-gmd-mode="dark"] .M9 {
+  color-scheme: light !important;
+}
+
+/* Modals / Dialogs (excluding Compose dialogs) */
+html[data-gmd-mode="dark"] .Kj-JD,
+html[data-gmd-mode="dark"] [role="dialog"]:not([data-gmd-gemini-pane="true"]):not(.nH.Hd):not(.AD):not(:has(.M9)),
+html[data-gmd-mode="dark"] [role="alertdialog"] {
+  background-color: var(--gmd-surface-2) !important;
+  color: var(--gmd-text) !important;
+  border: 1px solid var(--gmd-border) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65) !important;
+}
+
+html[data-gmd-mode="dark"] .Kj-JD-K7,
+html[data-gmd-mode="dark"] .Kj-JD-Jz {
+  color: var(--gmd-text) !important;
+  background-color: transparent !important;
+}
+
+html[data-gmd-mode="dark"] .Kj-JD-Jl button {
+  background-color: var(--gmd-surface-3) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+html[data-gmd-mode="dark"] .Kj-JD-Jl button.J-at1-auR {
+  background-color: var(--gmd-compose-bg) !important;
+  color: var(--gmd-compose-fg) !important;
+  border-color: transparent !important;
+}
+
+/* Toast / Snackbar notifications */
+html[data-gmd-mode="dark"] .b8.UC .vh,
+html[data-gmd-mode="dark"] .vh,
+html[data-gmd-mode="dark"] .bAq {
+  background-color: var(--gmd-surface-3) !important;
+  color: var(--gmd-text) !important;
+  border: 1px solid var(--gmd-border) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-gmd-mode="dark"] .b8.UC .ag,
+html[data-gmd-mode="dark"] .vh .a8k {
+  color: var(--gmd-accent) !important;
+}
+
+/* Tooltips */
+html[data-gmd-mode="dark"] [role="tooltip"],
+html[data-gmd-mode="dark"] .T-ays {
+  background-color: var(--gmd-surface-3) !important;
+  color: var(--gmd-text) !important;
+  border: 1px solid var(--gmd-border) !important;
+}
+
+/* Hover Contact Cards */
+html[data-gmd-mode="dark"] .a8M,
+html[data-gmd-mode="dark"] .b2V {
+  background-color: var(--gmd-surface-2) !important;
+  color: var(--gmd-text) !important;
+  border-color: var(--gmd-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. Guaranteed Icon & Button Visibility
+   -------------------------------------------------------------------------- */
+html[data-gmd-mode="dark"] .T-I-J3:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .asa .T-I-J3:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .G-asx:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .amI,
+html[data-gmd-mode="dark"] .amJ,
+html[data-gmd-mode="dark"] .ar8,
+html[data-gmd-mode="dark"] .ar9,
+html[data-gmd-mode="dark"] .asf,
+html[data-gmd-mode="dark"] .asl,
+html[data-gmd-mode="dark"] .ase,
+html[data-gmd-mode="dark"] .asb,
+html[data-gmd-mode="dark"] .aDF,
+html[data-gmd-mode="dark"] .mA,
+html[data-gmd-mode="dark"] .adF,
+html[data-gmd-mode="dark"] .aMZ,
+html[data-gmd-mode="dark"] .b7,
+html[data-gmd-mode="dark"] .hB,
+html[data-gmd-mode="dark"] .gW,
+html[data-gmd-mode="dark"] .gZ,
+html[data-gmd-mode="dark"] .aXw,
+html[data-gmd-mode="dark"] .ajT,
+html[data-gmd-mode="dark"] .d-Na-JX-I:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .J-N-JX:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .Ha:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .Hl:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .Hq:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .og:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .oh:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .oi:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .oj:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .aqK .T-I-J3,
+html[data-gmd-mode="dark"] .T-Jo:not(.T-Jo-Jp):not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .T-Jo:not(.T-Jo-Jp):not(.M9 *):not(.nH.Hd *):not(.AD *)::before,
+html[data-gmd-mode="dark"] .T-KT:not(.T-KT-Jp):not(.T-KT-JW)::before,
+html[data-gmd-mode="dark"] .pH-A7::before,
+html[data-gmd-mode="dark"] .a9q::before,
+html[data-gmd-mode="dark"] .QJ,
+html[data-gmd-mode="dark"] .QJ::before,
+html[data-gmd-mode="dark"] .qj,
+html[data-gmd-mode="dark"] .qj::before,
+html[data-gmd-mode="dark"] .apW,
+html[data-gmd-mode="dark"] .apW::before,
+html[data-gmd-mode="dark"] .aAy .aKp:not(.M9 *):not(.nH.Hd *):not(.AD *)::before,
+html[data-gmd-mode="dark"] .bAw .aT5-aOt-I-JX-atM::before,
+html[data-gmd-mode="dark"] .J-Z-I .J-Z-I-J3:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .a8X .wG:not(.M9 *):not(.nH.Hd *):not(.AD *),
+html[data-gmd-mode="dark"] .aA4::before,
+html[data-gmd-mode="dark"] .a1::before,
+html[data-gmd-mode="dark"] .yE::before,
+html[data-gmd-mode="dark"] .alZ::before {
+  filter: brightness(0) invert(0.88) !important;
+  opacity: 0.92 !important;
+}
+
+/* Keep active nav icons crisp bright */
+html[data-gmd-mode="dark"] .TO.nZ .QJ,
+html[data-gmd-mode="dark"] .TO.nZ .QJ::before,
+html[data-gmd-mode="dark"] .TO.nZ .qj,
+html[data-gmd-mode="dark"] .TO.nZ .qj::before,
+html[data-gmd-mode="dark"] .aim .nZ .QJ,
+html[data-gmd-mode="dark"] .aim .nZ .QJ::before,
+html[data-gmd-mode="dark"] .aim .nZ .qj,
+html[data-gmd-mode="dark"] .aim .nZ .qj::before,
+html[data-gmd-mode="dark"] .aqn .apv .apW,
+html[data-gmd-mode="dark"] .aqn .apv .apW::before {
+  filter: brightness(0) invert(0.95) !important;
+  opacity: 1 !important;
+}
+
+/* Active / Checked Checkboxes keep crisp bright blue accent */
+html[data-gmd-mode="dark"] .T-Jo.T-Jo-Jp,
+html[data-gmd-mode="dark"] .T-Jo[aria-checked="true"],
+html[data-gmd-mode="dark"] .T-Jo.T-Jo-auq {
+  filter: brightness(1.45) saturate(1.2) !important;
+  opacity: 1 !important;
+}
+
+/* Lit stars & active important markers keep warm gold/yellow color */
+html[data-gmd-mode="dark"] .T-KT-Jp,
+html[data-gmd-mode="dark"] .T-KT-JW,
+html[data-gmd-mode="dark"] .T-KT-Jp::before,
+html[data-gmd-mode="dark"] .T-KT-JW::before,
+html[data-gmd-mode="dark"] .pH:not(.pH-A7),
+html[data-gmd-mode="dark"] .pH:not(.pH-A7)::before {
+  filter: none !important;
+}
+
+/* Never invert user-colored label icons */
+html[data-gmd-mode="dark"] .ar .QJ,
+html[data-gmd-mode="dark"] .ar .QJ::before,
+html[data-gmd-mode="dark"] .ar .qj,
+html[data-gmd-mode="dark"] .ar .qj::before,
+html[data-gmd-mode="dark"] .at .QJ,
+html[data-gmd-mode="dark"] .at .QJ::before,
+html[data-gmd-mode="dark"] .at .qj,
+html[data-gmd-mode="dark"] .at .qj::before,
+html[data-gmd-mode="dark"] .aYr .QJ,
+html[data-gmd-mode="dark"] .aYr .QJ::before,
+html[data-gmd-mode="dark"] .aYr .qj,
+html[data-gmd-mode="dark"] .aYr .qj::before,
+html[data-gmd-mode="dark"] .TO:has(a[href*="#label/"]) .qj,
+html[data-gmd-mode="dark"] .TO:has(a[href*="#label/"]) .qj::before,
+html[data-gmd-mode="dark"] .TO:has(a[href*="#label/"]) .QJ,
+html[data-gmd-mode="dark"] .TO:has(a[href*="#label/"]) .QJ::before,
+html[data-gmd-mode="dark"] .aim:has(a[href*="#label/"]) .qj,
+html[data-gmd-mode="dark"] .aim:has(a[href*="#label/"]) .qj::before,
+html[data-gmd-mode="dark"] .qj[style*="color"],
+html[data-gmd-mode="dark"] .qj[style*="background"],
+html[data-gmd-mode="dark"] .QJ[style*="color"],
+html[data-gmd-mode="dark"] .QJ[style*="background"] {
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Runtime-detected dark-mode readable text inside Gmail order/summary cards */
+html[data-gmd-mode="dark"] [data-gmd-readable-text="true"] {
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-readable-muted="true"] {
+  color: var(--gmd-text-muted) !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-security-code="true"] {
+  background-color: var(--gmd-surface) !important;
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-security-code="true"] *:not(button):not([role="button"]) {
+  color: var(--gmd-text) !important;
+}
+
+/* Runtime-detected monochrome UI background/mask icons (from content.js) */
+html[data-gmd-mode="dark"] [data-gmd-invert="true"] {
+  filter: brightness(0) invert(0.88) !important;
+  opacity: 0.94 !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-invert-before="true"],
+html[data-gmd-mode="dark"] [data-gmd-invert-after="true"] {
+  opacity: 0.94 !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-invert-before="true"]::before {
+  filter: brightness(0) invert(0.88) !important;
+  opacity: 0.94 !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-invert-after="true"]::after {
+  filter: brightness(0) invert(0.88) !important;
+  opacity: 0.94 !important;
+}
+
+/* Runtime-detected monochrome dark inline SVGs */
+html[data-gmd-mode="dark"] svg[data-gmd-svg-tint="true"] {
+  color: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-svg-fill="true"] {
+  fill: var(--gmd-text) !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-svg-stroke="true"] {
+  stroke: var(--gmd-text) !important;
+}
