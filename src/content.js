@@ -686,12 +686,18 @@
     const inSummaryCard = Boolean(el.closest('.eJPjde, [data-card-id]'));
     const attachmentRoot = el.closest('.hq, .aZo, .aQy, .aZp, .aQA');
 
-    // Preserve Gmail's original attachment artwork, especially the red PDF
-    // file-type badge. Generic URL/mask detection can mistake a branded tile
-    // for a monochrome icon and invert it. Inline SVGs are still checked by
-    // their actual paint colors in processInlineSvg().
-    if (attachmentRoot && !el.matches('svg')) {
-      return true;
+    // Preserve attachment previews and file badges, but let small monochrome
+    // UI images and CSS-backed icons (such as the Scanned by Gmail info icon)
+    // reach the icon detector. Red PDF artwork is protected by avoiding the
+    // generic "all gstatic assets are dark icons" heuristic in attachment areas.
+    if (attachmentRoot) {
+      const rect = el.getBoundingClientRect();
+      if (
+        el.matches('video, canvas') ||
+        (el.matches('img') && (rect.width > 40 || rect.height > 40))
+      ) {
+        return true;
+      }
     }
 
     // The regular message-body exclusion must not suppress these two
@@ -830,10 +836,11 @@
       if (!src || src.includes('logo_gmail_lockup') || src.includes('googleusercontent.com')) continue;
       const rect = img.getBoundingClientRect();
       if (rect.width > 40 || rect.height > 40) continue;
+      const inAttachmentArea = Boolean(img.closest('.hq, .aZo, .aQy, .aZp, .aQA'));
       const inIconZone = Boolean(
         img.closest('header, form[role="search"], .aeN, .aqn, .G-atb, .gstl_50, .gssb_e, .IU, .gH, .ha, .amn, .nH.qY, tr.zA, .eJPjde, [data-card-id], .hq, .aZo, .aQy, .aZp, .aQA, [data-gmd-dark-popup="true"], [data-gmd-surface-pill="true"]')
       );
-      if (looksLikeDarkMonochromeAsset(`url(${src})`, inIconZone)) {
+      if (looksLikeDarkMonochromeAsset(`url(${src})`, inIconZone && !inAttachmentArea)) {
         img.setAttribute('data-gmd-invert', 'true');
         modifiedIconAttrs.add(img);
       }
@@ -901,7 +908,12 @@
         const isSmall = rect.width <= 48 && rect.height <= 48;
 
         const cs = getComputedStyle(el);
-        if (isSmall && (hasDarkMaskIcon(cs) || looksLikeDarkMonochromeAsset(cs.backgroundImage, true))) {
+        const inAttachmentArea = Boolean(el.closest('.hq, .aZo, .aQy, .aZp, .aQA'));
+        const useGenericIconHeuristic = !inAttachmentArea;
+        if (isSmall && (
+          hasDarkMaskIcon(cs) ||
+          looksLikeDarkMonochromeAsset(cs.backgroundImage, useGenericIconHeuristic)
+        )) {
           el.setAttribute('data-gmd-invert', 'true');
           modifiedIconAttrs.add(el);
         }
@@ -909,8 +921,8 @@
         const csBefore = getComputedStyle(el, '::before');
         if (
           hasDarkMaskIcon(csBefore) ||
-          looksLikeDarkMonochromeAsset(csBefore.backgroundImage, true) ||
-          (csBefore.content && csBefore.content.includes('url(') && looksLikeDarkMonochromeAsset(csBefore.content, true))
+          looksLikeDarkMonochromeAsset(csBefore.backgroundImage, useGenericIconHeuristic) ||
+          (csBefore.content && csBefore.content.includes('url(') && looksLikeDarkMonochromeAsset(csBefore.content, useGenericIconHeuristic))
         ) {
           el.setAttribute('data-gmd-invert-before', 'true');
           modifiedIconAttrs.add(el);
@@ -919,8 +931,8 @@
         const csAfter = getComputedStyle(el, '::after');
         if (
           hasDarkMaskIcon(csAfter) ||
-          looksLikeDarkMonochromeAsset(csAfter.backgroundImage, true) ||
-          (csAfter.content && csAfter.content.includes('url(') && looksLikeDarkMonochromeAsset(csAfter.content, true))
+          looksLikeDarkMonochromeAsset(csAfter.backgroundImage, useGenericIconHeuristic) ||
+          (csAfter.content && csAfter.content.includes('url(') && looksLikeDarkMonochromeAsset(csAfter.content, useGenericIconHeuristic))
         ) {
           el.setAttribute('data-gmd-invert-after', 'true');
           modifiedIconAttrs.add(el);
