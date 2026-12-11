@@ -1603,13 +1603,17 @@ html[data-gmd-mode="dark"] .bkK > .nH {
 }
 
 
-/* Scanned-by-Gmail information icon: preserve the icon, not a blank tile. */
+/* Scanned-by-Gmail information icon: preserve the glyph, not a blank tile. */
 html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"] {
   color: var(--gmd-text-muted) !important;
   background-color: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
-  filter: none !important;
+}
+
+/* Normal image / background-image / SVG icon artwork. */
+html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"]:not([data-gmd-scan-info-mask="true"]) {
+  filter: brightness(0) invert(0.72) !important;
 }
 
 html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"] svg,
@@ -1619,11 +1623,19 @@ html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"] svg * {
   stroke: var(--gmd-text-muted) !important;
 }
 
-html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"] img {
-  filter: grayscale(1) brightness(0) invert(0.72) !important;
+/* CSS mask icons use the element's background color as the glyph itself. */
+html[data-gmd-mode="dark"] [data-gmd-scan-info-mask="true"] {
+  background-color: var(--gmd-text-muted) !important;
+  filter: none !important;
 }
 
-html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"][style*="mask"],
-html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"][style*="-webkit-mask"] {
+html[data-gmd-mode="dark"] [data-gmd-scan-info-mask-before="true"]::before,
+html[data-gmd-mode="dark"] [data-gmd-scan-info-mask-after="true"]::after {
   background-color: var(--gmd-text-muted) !important;
+  filter: none !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"]::before,
+html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"]::after {
+  filter: brightness(0) invert(0.72) !important;
 }
