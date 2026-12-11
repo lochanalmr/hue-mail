@@ -221,6 +221,89 @@
     billStyleOverrides.clear();
   }
 
+  // Gmail summary cards (bills, orders, verification codes, ...) all end with a
+  // "Based on this email" / "Is this correct?" feedback row. We anchor on that
+  // text, find the card region around it, and replace leftover light-mode
+  // borders, separators and dim feedback text. Uses inline overrides so it also
+  // works inside shadow roots and is fully reverted by clearBillStyleOverrides().
+  const SUMMARY_FEEDBACK_RE = /^(based on this email|is this correct\?|correct\?)$/i;
+  const SUMMARY_STOP_SELECTOR = '.a3s, .ii, .adn, .gs, .nH.if, .h7, [role="main"], [role="listitem"], .aeF';
+
+  function hasLightColor(value, minLuminance) {
+    const rgb = parseColor(value);
+    return Boolean(rgb && (rgb.a === undefined || rgb.a > 0.05) && relativeLuminance(rgb) > minLuminance);
+  }
+
+  function applySummaryChromeTheme(scanRoot) {
+    if (!scanRoot || !scanRoot.querySelectorAll) return;
+    const theme = getActiveTheme();
+
+    // Match the smallest element whose whole text is the feedback label. This also
+    // catches nested markup such as <span>Based on <span>this email</span></span>.
+    const matched = [];
+    for (const el of scanRoot.querySelectorAll('div, span, p')) {
+      if (el.childElementCount > 2) continue;
+      const text = el.textContent;
+      if (!text || text.length > 24 || !SUMMARY_FEEDBACK_RE.test(text.trim())) continue;
+      if (el.closest('.a3s, [contenteditable="true"]')) continue;
+      matched.push(el);
+    }
+    const hits = matched.filter((el) => !matched.some((other) => other !== el && el.contains(other)));
+
+    for (const hit of hits) {
+      // 1. Readable feedback text
+      for (const textEl of [hit, ...hit.querySelectorAll('*')]) {
+        setBillStyle(textEl, 'color', theme.textMuted);
+        setBillStyle(textEl, '-webkit-text-fill-color', theme.textMuted);
+        setBillStyle(textEl, 'opacity', '1');
+      }
+
+      // 2. Find the card region around the feedback row (never the email body)
+      let region = hit;
+      for (let depth = 0; depth < 10; depth++) {
+        const parent = region.parentElement;
+        if (!parent || parent.matches(SUMMARY_STOP_SELECTOR) || parent.querySelector('.a3s, .ii')) break;
+        region = parent;
+      }
+      tagHelperAttr(region, 'data-gmd-summary-region');
+
+      // 3. Recolour light borders, light shadows and 1px light separators
+      for (const el of [region, ...region.querySelectorAll('*')]) {
+        if (el.matches('svg, svg *, img, button, [role="button"]')) continue;
+        const cs = getComputedStyle(el);
+
+        let lightBorder = false;
+        for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
+          if (
+            parseFloat(cs[`border${side}Width`]) > 0 &&
+            cs[`border${side}Style`] !== 'none' &&
+            hasLightColor(cs[`border${side}Color`], 0.2)
+          ) {
+            lightBorder = true;
+            break;
+          }
+        }
+        if (lightBorder) setBillStyle(el, 'border-color', theme.border);
+
+        if (cs.boxShadow && cs.boxShadow !== 'none') {
+          const shadowColor = cs.boxShadow.match(/rgba?\([^)]+\)/);
+          if (!shadowColor || hasLightColor(shadowColor[0], 0.2)) {
+            setBillStyle(el, 'box-shadow', 'none');
+          }
+        }
+
+        const rect = el.getBoundingClientRect();
+        if (
+          (rect.height > 0 && rect.height <= 2 || rect.width > 0 && rect.width <= 2) &&
+          el.childElementCount === 0 &&
+          hasLightColor(cs.backgroundColor, 0.2)
+        ) {
+          setBillStyle(el, 'background-color', theme.border);
+        }
+      }
+    }
+  }
+
   function applyBillSummaryTheme(root) {
     if (!root) return;
     const roots = [root];
@@ -230,6 +313,7 @@
     }
 
     for (const scanRoot of roots) {
+      applySummaryChromeTheme(scanRoot);
       const cards = [];
       if (scanRoot.querySelectorAll) cards.push(...scanRoot.querySelectorAll('[data-card-id]'));
       if (scanRoot.nodeType === 1 && scanRoot.matches('[data-card-id]')) cards.push(scanRoot);
@@ -288,6 +372,7 @@
       el.removeAttribute('data-gmd-attachment-after');
       el.removeAttribute('data-gmd-calendar-pill');
       el.removeAttribute('data-gmd-security-code');
+      el.removeAttribute('data-gmd-summary-region');
     }
     taggedHelperNodes.clear();
   }

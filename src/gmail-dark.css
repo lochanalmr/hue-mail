@@ -945,8 +945,26 @@ html[data-gmd-mode="dark"] .nH.aHU {
 }
 
 html[data-gmd-mode="dark"] .nH.qY {
-  background-color: var(--gmd-surface-1) !important;
+  background-color: var(--gmd-surface-2) !important;
   color: var(--gmd-text) !important;
+  border-color: transparent !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+/* Order summary card (e.g. "3 items from Keells"): .nH.qY is the padded card itself.
+   Everything inside is reset to transparent so the icon filter below only ever
+   touches the icon glyphs, never an opaque background (which became a light square). */
+html[data-gmd-mode="dark"] .nH.qY > div,
+html[data-gmd-mode="dark"] .nH.qY .qQ,
+html[data-gmd-mode="dark"] .nH.qY .qQ * {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Keep the thin separator above "Is this correct?" */
+html[data-gmd-mode="dark"] .nH.qY .qQ .bga {
   border-color: var(--gmd-border) !important;
 }
 
@@ -1487,6 +1505,42 @@ html[data-gmd-mode="dark"] .eJPjde + .CHBOjb .kxBKPc *:not(svg):not(path) {
 
 html[data-gmd-mode="dark"] [data-gmd-security-code="true"] *:not(button):not([role="button"]) {
   color: var(--gmd-text) !important;
+}
+
+/* Summary cards (bills, orders, codes): pseudo-element borders inside the detected card region */
+html[data-gmd-mode="dark"] [data-gmd-summary-region="true"] *::before,
+html[data-gmd-mode="dark"] [data-gmd-summary-region="true"] *::after {
+  border-color: var(--gmd-border) !important;
+}
+
+/* Verification-code (OTP) and bill summary cards: palette-tinted card.
+   The generic "light container" detector tags every nested div as a flat surface,
+   so reset those here and style the card explicitly. Order cards are left alone. */
+html[data-gmd-mode="dark"] :is(.eJPjde[data-id$=":otp"], .eJPjde:has(.FOBRw-I)),
+html[data-gmd-mode="dark"] :is(.eJPjde[data-id$=":otp"], .eJPjde:has(.FOBRw-I)) *:not(button):not(button *) {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-gmd-mode="dark"] :is(.eJPjde[data-id$=":otp"], .eJPjde:has(.FOBRw-I)) .DC5CAd[data-card-id] {
+  background-color: var(--gmd-surface-2) !important;
+  border-radius: 16px !important;
+}
+
+/* OTP digit tiles */
+html[data-gmd-mode="dark"] .eJPjde[data-id$=":otp"] .rilGhd {
+  background-color: var(--gmd-surface-3) !important;
+  border-radius: 4px !important;
+}
+
+html[data-gmd-mode="dark"] .eJPjde[data-id$=":otp"] .rilGhd .Padco {
+  color: var(--gmd-text) !important;
+}
+
+/* Bill "Pay bill" pill: sits one step above the card tint */
+html[data-gmd-mode="dark"] .eJPjde:has(.FOBRw-I) .DC5CAd[data-card-id] .FOBRw-I {
+  background-color: var(--gmd-surface-3) !important;
 }
 
 /* Runtime-detected monochrome UI background/mask icons (from content.js) */
