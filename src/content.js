@@ -659,7 +659,7 @@
         (el.matches('img') && (
           rect.width > 32 ||
           rect.height > 32 ||
-          /googleusercontent\\.com/i.test(el.getAttribute('src') || '')
+          /googleusercontent\.com/i.test(el.getAttribute('src') || '')
         ))
       ) {
         return true;
