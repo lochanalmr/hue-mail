@@ -373,6 +373,7 @@
       el.removeAttribute('data-gmd-calendar-pill');
       el.removeAttribute('data-gmd-security-code');
       el.removeAttribute('data-gmd-summary-region');
+      el.removeAttribute('data-gmd-scan-info-icon');
     }
     taggedHelperNodes.clear();
   }
@@ -504,12 +505,81 @@
       (el) => el.children.length === 0 && (el.textContent || '').trim() === 'Scanned by Gmail'
     );
     for (const label of scanLabels) {
+      const labelRect = label.getBoundingClientRect();
+
+      // Find the small information icon immediately following the scan label.
+      // Gmail may render this as an inline SVG, image, mask, or pseudo-element.
+      let bestIcon = null;
+      let bestScore = Infinity;
+      let scope = label.parentElement;
+
+      for (let depth = 0; depth < 4 && scope; depth += 1, scope = scope.parentElement) {
+        const candidates = scope.querySelectorAll(
+          'svg, img, [role="img"], span, i, div'
+        );
+
+        for (const el of candidates) {
+          if (el === label || label.contains(el) || el.contains(label)) continue;
+
+          const rect = el.getBoundingClientRect();
+          if (
+            rect.width < 10 || rect.width > 28 ||
+            rect.height < 10 || rect.height > 28
+          ) continue;
+
+          const verticalOffset = Math.abs(
+            (rect.top + rect.bottom) / 2 - (labelRect.top + labelRect.bottom) / 2
+          );
+          const horizontalGap = rect.left - labelRect.right;
+          if (verticalOffset > 9 || horizontalGap < -2 || horizontalGap > 24) continue;
+
+          const style = getComputedStyle(el);
+          const before = getComputedStyle(el, '::before');
+          const after = getComputedStyle(el, '::after');
+          const hasIconAsset =
+            el.matches('svg, img, [role="img"]') ||
+            (style.backgroundImage !== 'none') ||
+            (style.maskImage !== 'none') ||
+            (style.webkitMaskImage !== 'none') ||
+            before.backgroundImage !== 'none' ||
+            before.maskImage !== 'none' ||
+            before.webkitMaskImage !== 'none' ||
+            after.backgroundImage !== 'none' ||
+            after.maskImage !== 'none' ||
+            after.webkitMaskImage !== 'none';
+
+          if (!hasIconAsset) continue;
+
+          const typeBonus = el.matches('svg, img, [role="img"]') ? 0 : 4;
+          const score = Math.max(0, horizontalGap) + verticalOffset * 2 + typeBonus;
+          if (score < bestScore) {
+            bestScore = score;
+            bestIcon = el;
+          }
+        }
+      }
+
+      if (bestIcon) {
+        tagHelperAttr(bestIcon, 'data-gmd-scan-info-icon');
+        const parent = bestIcon.parentElement;
+        if (parent) {
+          const parentRect = parent.getBoundingClientRect();
+          if (parentRect.width <= 36 && parentRect.height <= 36) {
+            tagHelperAttr(parent, 'data-gmd-scan-info-icon');
+          }
+        }
+      }
+
+      // Retain the normal surface treatment for genuinely pale attachment
+      // containers, but don't flatten the tiny information icon into a square.
       let branch = label;
       for (let depth = 0; depth < 4 && branch; depth += 1, branch = branch.parentElement) {
         let peer = branch.nextElementSibling;
         while (peer) {
           const nearbyNodes = [peer, ...peer.querySelectorAll('*')];
           for (const el of nearbyNodes) {
+            if (el.matches('[data-gmd-scan-info-icon="true"]') ||
+                el.closest('[data-gmd-scan-info-icon="true"]')) continue;
             if (el.matches(attachmentVisualSelector) || el.querySelector(attachmentVisualSelector)) continue;
 
             const rect = el.getBoundingClientRect();
@@ -529,7 +599,6 @@
 
             for (const pseudo of ['before', 'after']) {
               const pseudoStyle = getComputedStyle(el, `::${pseudo}`);
-              // Do not suppress a pseudo-element that supplies a Gmail icon.
               if (
                 pseudoStyle.backgroundImage !== 'none' ||
                 pseudoStyle.maskImage !== 'none' ||
