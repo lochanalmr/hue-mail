@@ -644,7 +644,31 @@
     if (!el || el.nodeType !== 1) return true;
     if (el.isContentEditable) return true;
     if (el.closest('[data-gmd-calendar-pill]')) return true;
-    if (el.closest(SKIP_ICON_SELECTOR)) return true;
+
+    // Gmail renders order-summary cards inside the message body, but their
+    // small UI icons still need dark-mode tinting.
+    const inSummaryCard = Boolean(el.closest('.eJPjde, [data-card-id]'));
+    const attachmentRoot = el.closest('.hq, .aZo, .aQy, .aZp, .aQA');
+
+    // Keep actual attachment previews intact. Small monochrome attachment
+    // controls/icons remain eligible for the normal dark-mode detector.
+    if (attachmentRoot) {
+      const rect = el.getBoundingClientRect();
+      if (
+        el.matches('video, canvas') ||
+        (el.matches('img') && (
+          rect.width > 32 ||
+          rect.height > 32 ||
+          /googleusercontent\\.com/i.test(el.getAttribute('src') || '')
+        ))
+      ) {
+        return true;
+      }
+    }
+
+    // The regular message-body exclusion must not suppress these two
+    // explicitly supported Gmail UI regions.
+    if (!inSummaryCard && !attachmentRoot && el.closest(SKIP_ICON_SELECTOR)) return true;
 
     // Keep user-colored label tag icons (Receipts, Reference, Statements, etc.) in color
     if (el.closest('.aeN') && isUserLabelElement(el)) {
@@ -765,7 +789,10 @@
       processInlineSvg(svg);
     }
 
-    if (root.closest && root.closest('.a3s, .ii.gt')) return;
+    const inMessageBody = root.closest && root.closest('.a3s, .ii.gt');
+    const inSupportedMessageUi = root.closest &&
+      root.closest('.eJPjde, [data-card-id], .hq, .aZo, .aQy, .aZp, .aQA');
+    if (inMessageBody && !inSupportedMessageUi) return;
 
     // 2. Monochrome <img> UI icons
     const imgs = root.matches && root.matches('img') ? [root] : Array.from(root.querySelectorAll('img'));
@@ -776,7 +803,7 @@
       const rect = img.getBoundingClientRect();
       if (rect.width > 40 || rect.height > 40) continue;
       const inIconZone = Boolean(
-        img.closest('header, form[role="search"], .aeN, .aqn, .G-atb, .gstl_50, .gssb_e, .IU, .gH, .ha, .amn, .nH.qY, tr.zA, [data-gmd-dark-popup="true"], [data-gmd-surface-pill="true"]')
+        img.closest('header, form[role="search"], .aeN, .aqn, .G-atb, .gstl_50, .gssb_e, .IU, .gH, .ha, .amn, .nH.qY, tr.zA, .eJPjde, [data-card-id], .hq, .aZo, .aQy, .aZp, .aQA, [data-gmd-dark-popup="true"], [data-gmd-surface-pill="true"]')
       );
       if (looksLikeDarkMonochromeAsset(`url(${src})`, inIconZone)) {
         img.setAttribute('data-gmd-invert', 'true');
