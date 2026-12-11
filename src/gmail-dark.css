@@ -1601,3 +1601,29 @@ html[data-gmd-mode="light"] .bkK > .nH {
 html[data-gmd-mode="dark"] .bkK > .nH {
   border: 1px solid var(--gmd-border) !important;
 }
+
+
+/* Scanned-by-Gmail information icon: preserve the icon, not a blank tile. */
+html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"] {
+  color: var(--gmd-text-muted) !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"] svg,
+html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"] svg * {
+  color: var(--gmd-text-muted) !important;
+  fill: var(--gmd-text-muted) !important;
+  stroke: var(--gmd-text-muted) !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"] img {
+  filter: grayscale(1) brightness(0) invert(0.72) !important;
+}
+
+html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"][style*="mask"],
+html[data-gmd-mode="dark"] [data-gmd-scan-info-icon="true"][style*="-webkit-mask"] {
+  background-color: var(--gmd-text-muted) !important;
+}
