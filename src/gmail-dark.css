@@ -1572,3 +1572,31 @@ html[data-gmd-mode="dark"] [data-gmd-svg-fill="true"] {
 html[data-gmd-mode="dark"] [data-gmd-svg-stroke="true"] {
   stroke: var(--gmd-text) !important;
 }
+
+
+/* --------------------------------------------------------------------------
+   12. Consistent Email List Container Geometry (Light & Dark Modes)
+   -------------------------------------------------------------------------- */
+
+/* Keep the inbox frame consistent across palettes and color schemes. */
+html[data-gmd-mode="light"] .bkK > .nH {
+  border: 1px solid var(--gmd-l-border, #DADCE0) !important;
+}
+
+html[data-gmd-mode="light"] .bkK > .nH,
+html[data-gmd-mode="dark"] .bkK > .nH {
+  box-sizing: border-box !important;
+  border-radius: 16px !important;
+}
+
+/* Round the bottom edge of the final message row without clipping menus
+   or other Gmail popovers inside the inbox container. */
+html[data-gmd-mode="light"] .bkK > .nH tr.zA:last-child > td:first-child,
+html[data-gmd-mode="dark"] .bkK > .nH tr.zA:last-child > td:first-child {
+  border-bottom-left-radius: 12px !important;
+}
+
+html[data-gmd-mode="light"] .bkK > .nH tr.zA:last-child > td:last-child,
+html[data-gmd-mode="dark"] .bkK > .nH tr.zA:last-child > td:last-child {
+  border-bottom-right-radius: 12px !important;
+}
