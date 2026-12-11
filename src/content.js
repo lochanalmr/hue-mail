@@ -8,6 +8,7 @@
   const modifiedSvgShapes = new Set();
   const modifiedIconAttrs = new Set();
   const taggedHelperNodes = new Set();
+  const billStyleOverrides = new Map();
 
   let rafPending = false;
   let fullRescanNeeded = false;
@@ -192,7 +193,90 @@
     taggedHelperNodes.add(el);
   }
 
+  function setBillStyle(el, property, value) {
+    let original = billStyleOverrides.get(el);
+    if (!original) {
+      original = new Map();
+      billStyleOverrides.set(el, original);
+    }
+    if (!original.has(property)) {
+      original.set(property, {
+        value: el.style.getPropertyValue(property),
+        priority: el.style.getPropertyPriority(property),
+      });
+    }
+    el.style.setProperty(property, value, 'important');
+  }
+
+  function clearBillStyleOverrides() {
+    for (const [el, properties] of billStyleOverrides) {
+      for (const [property, original] of properties) {
+        if (original.value) {
+          el.style.setProperty(property, original.value, original.priority);
+        } else {
+          el.style.removeProperty(property);
+        }
+      }
+    }
+    billStyleOverrides.clear();
+  }
+
+  function applyBillSummaryTheme(root) {
+    if (!root) return;
+    const roots = [root];
+    const elements = root.querySelectorAll ? root.querySelectorAll('*') : [];
+    for (const el of elements) {
+      if (el.shadowRoot) roots.push(el.shadowRoot);
+    }
+
+    for (const scanRoot of roots) {
+      const cards = [];
+      if (scanRoot.querySelectorAll) cards.push(...scanRoot.querySelectorAll('[data-card-id]'));
+      if (scanRoot.nodeType === 1 && scanRoot.matches('[data-card-id]')) cards.push(scanRoot);
+
+      for (const card of cards) {
+        const text = card.textContent || '';
+        if (!/\bremind me\b/i.test(text) || !/\bpay bill\b/i.test(text)) continue;
+
+        const theme = getActiveTheme();
+        const cardText = [card, ...card.querySelectorAll('div, span, p')];
+        for (const el of cardText) {
+          setBillStyle(el, 'color', theme.text);
+          setBillStyle(el, '-webkit-text-fill-color', theme.text);
+          setBillStyle(el, 'opacity', '1');
+        }
+
+        const payControl = card.querySelector('.FOBRw-I');
+        if (payControl) {
+          setBillStyle(payControl, 'background-color', theme.surface2);
+          setBillStyle(payControl, 'background-image', 'none');
+          setBillStyle(payControl, 'border', `1px solid ${theme.border}`);
+          setBillStyle(payControl, 'border-radius', '999px');
+          setBillStyle(payControl, 'box-shadow', 'none');
+          for (const label of payControl.querySelectorAll('.FOBRw-anl')) {
+            setBillStyle(label, 'color', theme.text);
+            setBillStyle(label, '-webkit-text-fill-color', theme.text);
+          }
+        }
+
+        const summary = card.closest('.eJPjde');
+        const feedback = summary && summary.nextElementSibling;
+        if (feedback && feedback.matches('.CHBOjb')) {
+          setBillStyle(feedback, 'opacity', '1');
+          for (const el of [feedback, ...feedback.querySelectorAll('.lnBNA, .lnBNA *, .kxBKPc, .kxBKPc *')]) {
+            if (el.matches('svg, path')) continue;
+            setBillStyle(el, 'color', '#FFFFFF');
+            setBillStyle(el, '-webkit-text-fill-color', '#FFFFFF');
+            setBillStyle(el, 'opacity', '1');
+            setBillStyle(el, 'filter', 'none');
+          }
+        }
+      }
+    }
+  }
+
   function clearHelperAttrs() {
+    clearBillStyleOverrides();
     for (const el of taggedHelperNodes) {
       el.removeAttribute('data-gmd-active-pill');
       el.removeAttribute('data-gmd-surface-pill');
@@ -200,6 +284,8 @@
       el.removeAttribute('data-gmd-dark-surface');
       el.removeAttribute('data-gmd-readable-text');
       el.removeAttribute('data-gmd-readable-muted');
+      el.removeAttribute('data-gmd-attachment-before');
+      el.removeAttribute('data-gmd-attachment-after');
       el.removeAttribute('data-gmd-calendar-pill');
       el.removeAttribute('data-gmd-security-code');
     }
@@ -294,6 +380,54 @@
       }
     }
 
+    // Keep bright attachment controls/placeholders from rendering as white blocks.
+    const attachmentRoots = root.querySelectorAll('.hq, .aZo, .aQy, .aZp, .aQA');
+    const seenAttachmentNodes = new Set();
+    for (const attachmentRoot of attachmentRoots) {
+      for (const el of [attachmentRoot, ...attachmentRoot.querySelectorAll('*')]) {
+        if (seenAttachmentNodes.has(el)) continue;
+        seenAttachmentNodes.add(el);
+        if (el.matches('img, video, canvas') || el.querySelector('img, video, canvas')) continue;
+        if (getComputedStyle(el).backgroundImage !== 'none') continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.width < 8 || rect.height < 8) continue;
+        const bg = parseColor(getComputedStyle(el).backgroundColor);
+        if (bg && relativeLuminance(bg) > 0.78) {
+          tagHelperAttr(el, 'data-gmd-dark-surface');
+        }
+      }
+    }
+
+    const scanLabels = Array.from(root.querySelectorAll('*')).filter(
+      (el) => el.children.length === 0 && (el.textContent || '').trim() === 'Scanned by Gmail'
+    );
+    for (const label of scanLabels) {
+      let branch = label;
+      for (let depth = 0; depth < 4 && branch; depth += 1, branch = branch.parentElement) {
+        let peer = branch.nextElementSibling;
+        while (peer) {
+          const nearbyNodes = [peer, ...peer.querySelectorAll('*')];
+          for (const el of nearbyNodes) {
+            const rect = el.getBoundingClientRect();
+            if (rect.width < 8 || rect.width > 32 || rect.height < 8 || rect.height > 32) continue;
+            const bg = parseColor(getComputedStyle(el).backgroundColor);
+            if (bg && relativeLuminance(bg) > 0.78) {
+              tagHelperAttr(el, 'data-gmd-dark-surface');
+            }
+            for (const pseudo of ['before', 'after']) {
+              const pseudoStyle = getComputedStyle(el, `::${pseudo}`);
+              const pseudoBg = parseColor(pseudoStyle.backgroundColor);
+              if (pseudoBg && relativeLuminance(pseudoBg) > 0.78) {
+                tagHelperAttr(el, `data-gmd-attachment-${pseudo}`);
+              }
+            }
+          }
+          if (/add to drive/i.test(peer.textContent || '')) break;
+          peer = peer.nextElementSibling;
+        }
+      }
+    }
+
     // 4. Fix readability in Gmail-injected Order / Summary cards
     const summaryTextNodes = document.querySelectorAll(
       '.nH.if div, .nH.if span, .nH.if p, .nH.if td, .adn div, .adn span, .h7 div, .h7 span, .nH.qY div, .nH.qY span, .nH.qY p, .nH.qY td'
@@ -353,7 +487,7 @@
       'body > div, [role="menu"], [role="listbox"], .JPdR6b, .VfPpkd-xl07Ob-XxIAqe, .XvhY1d'
     );
     for (const el of candidates) {
-      if (el.closest('[data-gmd-gemini-pane="true"], .a3s, .ii.gt, .M9, .nH.Hd, .AD, .dw')) continue;
+      if (el.closest('[data-gmd-gemini-pane="true"], .a3s, .ii.gt, .M9, .nH.Hd, .AD, .dw, form[role="search"], .gstl_50, .gssb_e')) continue;
       if (el.querySelector('[data-gmd-gemini-pane="true"], .M9, .nH.Hd, .AD')) continue;
 
       const cs = getComputedStyle(el);
@@ -557,7 +691,7 @@
       const rect = img.getBoundingClientRect();
       if (rect.width > 40 || rect.height > 40) continue;
       const inIconZone = Boolean(
-        img.closest('header, .aeN, .aqn, .G-atb, .gstl_50, .gssb_e, .IU, .gH, .ha, .amn, .nH.qY, tr.zA .bqY, [data-gmd-dark-popup="true"], [data-gmd-surface-pill="true"]')
+        img.closest('header, form[role="search"], .aeN, .aqn, .G-atb, .gstl_50, .gssb_e, .IU, .gH, .ha, .amn, .nH.qY, tr.zA, [data-gmd-dark-popup="true"], [data-gmd-surface-pill="true"]')
       );
       if (looksLikeDarkMonochromeAsset(`url(${src})`, inIconZone)) {
         img.setAttribute('data-gmd-invert', 'true');
@@ -568,6 +702,7 @@
     // 3. CSS background-image, mask-image & ::before/::after url() icons across all chrome regions
     const zoneSelector = [
       'header',
+      'form[role="search"]',
       'nav',
       '[role="navigation"]',
       '#loading',
@@ -577,6 +712,7 @@
       '.aeO',
       '.G-atb',
       '.aeH',
+      'tr.zA',
       'tr.zA .bqY',
       '.ha',
       '.adn',
@@ -585,6 +721,8 @@
       '.amn',
       '.gstl_50',
       '.gssb_e',
+      '[role="listbox"]',
+      '[role="option"]',
       '.IU',
       '.nH.qY',
       '.bAw',
@@ -596,6 +734,8 @@
     const containers = [];
     if (root.matches && root.matches(zoneSelector)) containers.push(root);
     containers.push(...root.querySelectorAll(zoneSelector));
+    const inboxRow = root.closest && root.closest('tr.zA');
+    if (inboxRow && !containers.includes(inboxRow)) containers.push(inboxRow);
 
     const seen = new Set();
     for (const container of containers) {
@@ -687,6 +827,7 @@
       syncActiveRailPills(document.body);
       detectStatusAndSmartPills(document.body);
       detectDynamicPopups();
+      applyBillSummaryTheme(document);
       processUiIconsInRoot(document.body);
     }
   }
@@ -716,6 +857,7 @@
         markGeminiPanes(document.body);
         detectStatusAndSmartPills(document.body);
         detectDynamicPopups();
+        applyBillSummaryTheme(document);
       }
 
       for (const root of pendingRoots) {
@@ -777,7 +919,7 @@
       syncActiveRailPills(document.body);
       detectStatusAndSmartPills(document.body);
       detectDynamicPopups();
-      const dynamicZones = document.querySelectorAll('.gstl_50, .gssb_e, .IU, [data-gmd-dark-popup="true"], .ha, .adn, .h7, .amn, .nH.if');
+      const dynamicZones = document.querySelectorAll('form[role="search"], .gstl_50, .gssb_e, [role="listbox"], [role="option"], .IU, [data-gmd-dark-popup="true"], .ha, .adn, .h7, .amn, .nH.if');
       for (const z of dynamicZones) {
         processUiIconsInRoot(z);
       }
