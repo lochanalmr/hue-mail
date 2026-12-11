@@ -374,6 +374,9 @@
       el.removeAttribute('data-gmd-security-code');
       el.removeAttribute('data-gmd-summary-region');
       el.removeAttribute('data-gmd-scan-info-icon');
+      el.removeAttribute('data-gmd-scan-info-mask');
+      el.removeAttribute('data-gmd-scan-info-mask-before');
+      el.removeAttribute('data-gmd-scan-info-mask-after');
     }
     taggedHelperNodes.clear();
   }
@@ -561,12 +564,17 @@
 
       if (bestIcon) {
         tagHelperAttr(bestIcon, 'data-gmd-scan-info-icon');
-        const parent = bestIcon.parentElement;
-        if (parent) {
-          const parentRect = parent.getBoundingClientRect();
-          if (parentRect.width <= 36 && parentRect.height <= 36) {
-            tagHelperAttr(parent, 'data-gmd-scan-info-icon');
-          }
+        const iconStyle = getComputedStyle(bestIcon);
+        if (iconStyle.maskImage !== 'none' || iconStyle.webkitMaskImage !== 'none') {
+          tagHelperAttr(bestIcon, 'data-gmd-scan-info-mask');
+        }
+        const beforeStyle = getComputedStyle(bestIcon, '::before');
+        if (beforeStyle.maskImage !== 'none' || beforeStyle.webkitMaskImage !== 'none') {
+          tagHelperAttr(bestIcon, 'data-gmd-scan-info-mask-before');
+        }
+        const afterStyle = getComputedStyle(bestIcon, '::after');
+        if (afterStyle.maskImage !== 'none' || afterStyle.webkitMaskImage !== 'none') {
+          tagHelperAttr(bestIcon, 'data-gmd-scan-info-mask-after');
         }
       }
 
@@ -978,7 +986,8 @@
 
         const cs = getComputedStyle(el);
         const inAttachmentArea = Boolean(el.closest('.hq, .aZo, .aQy, .aZp, .aQA'));
-        const useGenericIconHeuristic = !inAttachmentArea;
+        const isScanInfoIcon = Boolean(el.closest('[data-gmd-scan-info-icon="true"]'));
+        const useGenericIconHeuristic = !inAttachmentArea || isScanInfoIcon;
         if (isSmall && (
           hasDarkMaskIcon(cs) ||
           looksLikeDarkMonochromeAsset(cs.backgroundImage, useGenericIconHeuristic)
