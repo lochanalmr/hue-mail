@@ -800,6 +800,17 @@
       'tr.zA',
       'tr.zA .bqY',
       '.ha',
+      // Gmail order / smart-summary cards use masked icons outside the normal
+      // toolbar zones (for example, the payment icon in an order receipt).
+      '.eJPjde',
+      '[data-card-id]',
+      // Attachment metadata controls and scan-status icons; actual preview
+      // images are still excluded by the image-specific checks below.
+      '.hq',
+      '.aZo',
+      '.aQy',
+      '.aZp',
+      '.aQA',
       '.adn',
       '.h7',
       '.gH',
