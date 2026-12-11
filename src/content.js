@@ -465,18 +465,35 @@
       }
     }
 
-    // Keep bright attachment controls/placeholders from rendering as white blocks.
+    // Darken pale attachment surfaces, but never flatten icons or previews.
+    // Gmail uses image/mask-backed pseudo-elements for its PDF badge and the
+    // information icon beside "Scanned by Gmail"; preserve those native assets.
     const attachmentRoots = root.querySelectorAll('.hq, .aZo, .aQy, .aZp, .aQA');
     const seenAttachmentNodes = new Set();
+    const attachmentVisualSelector = 'img, video, canvas, svg, [role="img"]';
+
     for (const attachmentRoot of attachmentRoots) {
       for (const el of [attachmentRoot, ...attachmentRoot.querySelectorAll('*')]) {
         if (seenAttachmentNodes.has(el)) continue;
         seenAttachmentNodes.add(el);
-        if (el.matches('img, video, canvas') || el.querySelector('img, video, canvas')) continue;
-        if (getComputedStyle(el).backgroundImage !== 'none') continue;
+
+        if (el.matches(attachmentVisualSelector) || el.querySelector(attachmentVisualSelector)) continue;
+
+        const style = getComputedStyle(el);
+        if (
+          style.backgroundImage !== 'none' ||
+          style.maskImage !== 'none' ||
+          style.webkitMaskImage !== 'none'
+        ) continue;
+
         const rect = el.getBoundingClientRect();
         if (rect.width < 8 || rect.height < 8) continue;
-        const bg = parseColor(getComputedStyle(el).backgroundColor);
+
+        // Small blocks are commonly file-type badges and toolbar icons, not
+        // background surfaces. Keep their original light-mode artwork intact.
+        if (rect.width <= 36 && rect.height <= 36) continue;
+
+        const bg = parseColor(style.backgroundColor);
         if (bg && relativeLuminance(bg) > 0.78) {
           tagHelperAttr(el, 'data-gmd-dark-surface');
         }
@@ -493,14 +510,33 @@
         while (peer) {
           const nearbyNodes = [peer, ...peer.querySelectorAll('*')];
           for (const el of nearbyNodes) {
+            if (el.matches(attachmentVisualSelector) || el.querySelector(attachmentVisualSelector)) continue;
+
             const rect = el.getBoundingClientRect();
             if (rect.width < 8 || rect.width > 32 || rect.height < 8 || rect.height > 32) continue;
-            const bg = parseColor(getComputedStyle(el).backgroundColor);
-            if (bg && relativeLuminance(bg) > 0.78) {
-              tagHelperAttr(el, 'data-gmd-dark-surface');
+
+            const style = getComputedStyle(el);
+            if (
+              style.backgroundImage === 'none' &&
+              style.maskImage === 'none' &&
+              style.webkitMaskImage === 'none'
+            ) {
+              const bg = parseColor(style.backgroundColor);
+              if (bg && relativeLuminance(bg) > 0.78) {
+                tagHelperAttr(el, 'data-gmd-dark-surface');
+              }
             }
+
             for (const pseudo of ['before', 'after']) {
               const pseudoStyle = getComputedStyle(el, `::${pseudo}`);
+              // Do not suppress a pseudo-element that supplies a Gmail icon.
+              if (
+                pseudoStyle.backgroundImage !== 'none' ||
+                pseudoStyle.maskImage !== 'none' ||
+                pseudoStyle.webkitMaskImage !== 'none' ||
+                (pseudoStyle.content && pseudoStyle.content.includes('url('))
+              ) continue;
+
               const pseudoBg = parseColor(pseudoStyle.backgroundColor);
               if (pseudoBg && relativeLuminance(pseudoBg) > 0.78) {
                 tagHelperAttr(el, `data-gmd-attachment-${pseudo}`);
