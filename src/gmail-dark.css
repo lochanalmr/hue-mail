@@ -578,7 +578,6 @@ html[data-gmd-mode="dark"] [data-gmd-dark-surface="true"] {
 html[data-gmd-mode="dark"] [data-gmd-attachment-before="true"]::before,
 html[data-gmd-mode="dark"] [data-gmd-attachment-after="true"]::after {
   background-color: var(--gmd-surface) !important;
-  background-image: none !important;
   border-color: var(--gmd-border) !important;
   box-shadow: none !important;
 }
