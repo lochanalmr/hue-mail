@@ -686,10 +686,11 @@
     const inSummaryCard = Boolean(el.closest('.eJPjde, [data-card-id]'));
     const attachmentRoot = el.closest('.hq, .aZo, .aQy, .aZp, .aQA');
 
-    // Keep attachment images intact. Gmail's PDF file-type badge is also an
-    // image, so tinting small images here can turn its red PDF artwork white.
-    // CSS-backed monochrome controls and inline SVG controls are handled below.
-    if (attachmentRoot && el.matches('img, video, canvas')) {
+    // Preserve Gmail's original attachment artwork, especially the red PDF
+    // file-type badge. Generic URL/mask detection can mistake a branded tile
+    // for a monochrome icon and invert it. Inline SVGs are still checked by
+    // their actual paint colors in processInlineSvg().
+    if (attachmentRoot && !el.matches('svg')) {
       return true;
     }
 
