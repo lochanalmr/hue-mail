@@ -686,20 +686,11 @@
     const inSummaryCard = Boolean(el.closest('.eJPjde, [data-card-id]'));
     const attachmentRoot = el.closest('.hq, .aZo, .aQy, .aZp, .aQA');
 
-    // Keep actual attachment previews intact. Small monochrome attachment
-    // controls/icons remain eligible for the normal dark-mode detector.
-    if (attachmentRoot) {
-      const rect = el.getBoundingClientRect();
-      if (
-        el.matches('video, canvas') ||
-        (el.matches('img') && (
-          rect.width > 32 ||
-          rect.height > 32 ||
-          /googleusercontent\.com/i.test(el.getAttribute('src') || '')
-        ))
-      ) {
-        return true;
-      }
+    // Keep attachment images intact. Gmail's PDF file-type badge is also an
+    // image, so tinting small images here can turn its red PDF artwork white.
+    // CSS-backed monochrome controls and inline SVG controls are handled below.
+    if (attachmentRoot && el.matches('img, video, canvas')) {
+      return true;
     }
 
     // The regular message-body exclusion must not suppress these two
